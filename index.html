@@ -1060,6 +1060,15 @@
     });
   });
 
+  /* 링크 허브(links.html)에서 ./#card 로 들어오면 카드 황금비율 탭을 바로 엽니다. */
+  function applyHashTab() {
+    var h = (location.hash || '').toLowerCase();
+    if (h === '#card' || h === '#tab-2') selectTab(1);
+    else if (h === '#gift' || h === '#tab-1') selectTab(0);
+  }
+  applyHashTab();
+  window.addEventListener('hashchange', applyHashTab);
+
   /* ---------- TAB 1 ---------- */
   var giftInput = document.getElementById('giftAmount');
   var disasterBtn = document.getElementById('disasterToggle');
