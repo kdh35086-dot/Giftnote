@@ -1,0 +1,322 @@
+{
+  "verifiedOn": "2026.12.09",
+  "source": "고향사랑e음 답례품몰(https://ilovegohyang.go.kr/goods/index-main.html) 지역별 검색 결과",
+  "regions": [
+    {
+      "id": "seoul",
+      "name": "서울특별시",
+      "province": "서울특별시",
+      "zone": "수도권",
+      "popular": true,
+      "items": [
+        { "name": "모바일 서울사랑상품권 1만원권", "points": 10000 },
+        { "name": "경복궁 자경전 꽃담 스카프 2set", "points": 30000 },
+        { "name": "N서울타워 전망대 2인 입장권", "points": 30000 },
+        { "name": "서울시티투어버스 일일탑승권", "points": 23000 },
+        { "name": "한강유람선 달빛뮤직크루즈", "points": 26900 }
+      ]
+    },
+    {
+      "id": "gimpo",
+      "name": "김포시",
+      "province": "경기도",
+      "zone": "수도권",
+      "popular": true,
+      "items": [
+        { "name": "김포원조할매 참기름 270ml", "points": 30000 },
+        { "name": "김포원조할매 참·들기름 세트", "points": 30000 },
+        { "name": "대운찬 멸치 선물세트", "points": 30000 },
+        { "name": "우리쌀 수제쿠키 세트", "points": 30000 },
+        { "name": "김포금쌀과자 종합선물세트", "points": 15000 }
+      ]
+    },
+    {
+      "id": "gapyeong",
+      "name": "가평군",
+      "province": "경기도",
+      "zone": "수도권",
+      "popular": false,
+      "items": [
+        { "name": "가평사랑상품권", "points": 30000 },
+        { "name": "가평잣만주 선물세트", "points": 30000 },
+        { "name": "가평잣 2캔세트(백잣 110g×2)", "points": 44000 },
+        { "name": "친환경 청정가평쌀 10kg", "points": 38000 },
+        { "name": "가평 관광지 순환버스 당일권", "points": 8000 }
+      ]
+    },
+    {
+      "id": "ganghwa",
+      "name": "강화군",
+      "province": "인천광역시",
+      "zone": "수도권",
+      "popular": false,
+      "items": [
+        { "name": "강화섬쌀 고시히카리 4kg", "points": 15000 },
+        { "name": "순무쏨땀 세트(순무쏨땀+순무라페)", "points": 30000 },
+        { "name": "강화화문석 자리 컴받침", "points": 30000 },
+        { "name": "강화섬약쑥환 250g", "points": 40000 }
+      ]
+    },
+    {
+      "id": "hoengseong",
+      "name": "횡성군",
+      "province": "강원특별자치도",
+      "zone": "강원",
+      "popular": true,
+      "items": [
+        { "name": "횡성한우 1등급 등심 300g", "points": 30000, "rep": true },
+        { "name": "횡성축협한우 정육세트(1++)", "points": 30000, "rep": true },
+        { "name": "횡성쌀 어사진미(삼광미) 4kg", "points": 19000 },
+        { "name": "늘해랑 들기름 선물세트", "points": 60000 },
+        { "name": "늘해랑 고춧가루 선물세트", "points": 64000 }
+      ]
+    },
+    {
+      "id": "chuncheon",
+      "name": "춘천시",
+      "province": "강원특별자치도",
+      "zone": "강원",
+      "popular": true,
+      "items": [
+        { "name": "춘천웰빙닭갈비 2kg", "points": 30000, "rep": true },
+        { "name": "춘천숯불닭갈비 2set", "points": 30000 },
+        { "name": "봄내커피 드립백 세트 B(30개)", "points": 30000 },
+        { "name": "김쌤 수제김", "points": 30000 },
+        { "name": "산천애 사과애플즙", "points": 30000 }
+      ]
+    },
+    {
+      "id": "pyeongchang",
+      "name": "평창군",
+      "province": "강원특별자치도",
+      "zone": "강원",
+      "popular": false,
+      "items": [
+        { "name": "오미자진액세트 500ml×2", "points": 30000 },
+        { "name": "봉평메밀 선물세트", "points": 30000 },
+        { "name": "대관령한우 정육세트(국거리+불고기)", "points": 50000 },
+        { "name": "평창 황태선물세트", "points": 60000 },
+        { "name": "평창보배목장 유제품 A세트", "points": 30000 }
+      ]
+    },
+    {
+      "id": "jeongseon",
+      "name": "정선군",
+      "province": "강원특별자치도",
+      "zone": "강원",
+      "popular": false,
+      "items": [
+        { "name": "원조 수리취 찹쌀떡 1.5kg(30개)", "points": 30000, "rep": true },
+        { "name": "정선 명이절임 선물세트", "points": 30000 },
+        { "name": "동트는농가 약콩 된장·고추장 세트", "points": 30000 },
+        { "name": "정선곤드레 건채 100g×3", "points": 30000 },
+        { "name": "동강전망자연휴양림 이용권", "points": 30000 }
+      ]
+    },
+    {
+      "id": "yesan",
+      "name": "예산군",
+      "province": "충청남도",
+      "zone": "충청",
+      "popular": true,
+      "items": [
+        { "name": "사과즙 110ml×30팩", "points": 30000 },
+        { "name": "예산황토사과 4kg", "points": 50000 },
+        { "name": "형님전통식품 장류 2종세트", "points": 30000 },
+        { "name": "예산샘골 예산사랑 선물세트 1호", "points": 40000 }
+      ]
+    },
+    {
+      "id": "hongseong",
+      "name": "홍성군",
+      "province": "충청남도",
+      "zone": "충청",
+      "popular": false,
+      "items": [
+        { "name": "광천별맛김 식탁김 12봉", "points": 11000 },
+        { "name": "도라지 용각청 120g", "points": 30000 },
+        { "name": "도라지 조청 1.2kg", "points": 30000 },
+        { "name": "광천맛김 캔 9호 선물세트", "points": 70000 }
+      ]
+    },
+    {
+      "id": "geumsan",
+      "name": "금산군",
+      "province": "충청남도",
+      "zone": "충청",
+      "popular": true,
+      "items": [
+        { "name": "금산인삼주 금설(35%) 375ml", "points": 30000, "rep": true },
+        { "name": "금산인삼주 한뿌리세트 375ml×3", "points": 54000 },
+        { "name": "발효 홍삼정과 500g", "points": 50000 },
+        { "name": "고려홍삼진액 80ml×60포", "points": 60000 },
+        { "name": "만인산농협 삼겹살 채소꾸러미", "points": 30000 }
+      ]
+    },
+    {
+      "id": "eumseong",
+      "name": "음성군",
+      "province": "충청북도",
+      "zone": "충청",
+      "popular": false,
+      "items": [
+        { "name": "음성행복페이", "points": 10000 },
+        { "name": "음성축협 한우 양지·국거리", "points": 30000 },
+        { "name": "한금령벌꿀 스틱 15g×60", "points": 30000 },
+        { "name": "음성 청결 고춧가루 500g", "points": 15000 },
+        { "name": "우리 땅 우리 농산물 꾸러미", "points": 30000 }
+      ]
+    },
+    {
+      "id": "wando",
+      "name": "완도군",
+      "province": "전남광주통합특별시",
+      "zone": "전라",
+      "popular": true,
+      "items": [
+        { "name": "완도 활전복 실속 선물세트", "points": 30000 },
+        { "name": "완도쌀 5kg", "points": 18000 },
+        { "name": "완도전복차우더 5봉 선물세트", "points": 30000 },
+        { "name": "장보고의꿈 황칠약주 500ml", "points": 30000 },
+        { "name": "황칠진액골드", "points": 60000 }
+      ]
+    },
+    {
+      "id": "sinan",
+      "name": "신안군",
+      "province": "전남광주통합특별시",
+      "zone": "전라",
+      "popular": false,
+      "items": [
+        { "name": "1004섬신안상품권", "points": 10000 },
+        { "name": "1004섬바나나 2.5kg", "points": 30000 },
+        { "name": "신안 1004굴(개체굴)", "points": 30000 },
+        { "name": "럭셔리 요트투어 2인 이용권", "points": 30000 }
+      ]
+    },
+    {
+      "id": "sunchang",
+      "name": "순창군",
+      "province": "전북특별자치도",
+      "zone": "전라",
+      "popular": true,
+      "items": [
+        { "name": "강순옥 명인 순창찹쌀고추장 1kg", "points": 28000 },
+        { "name": "순창장본가 조선간장 1L", "points": 11000 },
+        { "name": "성가정 전통찹쌀고추장", "points": 19400 },
+        { "name": "순창 동계농협 신동진쌀 10kg", "points": 33000 },
+        { "name": "순창권역 숙박시설 이용권", "points": 30000 }
+      ]
+    },
+    {
+      "id": "gochang",
+      "name": "고창군",
+      "province": "전북특별자치도",
+      "zone": "전라",
+      "popular": false,
+      "items": [
+        { "name": "고창군수협 풍천장어", "points": 30000, "rep": true },
+        { "name": "고창풍천장어탕 650g×3", "points": 30000 },
+        { "name": "조은장어 고창 초벌장어", "points": 30000 },
+        { "name": "웰파크시티 휴스파 2인 입장권", "points": 30000 }
+      ]
+    },
+    {
+      "id": "yeosu",
+      "name": "여수시",
+      "province": "전남광주통합특별시",
+      "zone": "전라",
+      "popular": true,
+      "items": [
+        { "name": "여수 돌산갓김치 3kg", "points": 30000 },
+        { "name": "돌산갓김치 2kg+고들빼기김치 2kg", "points": 45000 },
+        { "name": "여수별곡 발아현미 5kg", "points": 30000 },
+        { "name": "아라햇멸치 선물세트", "points": 15000 }
+      ]
+    },
+    {
+      "id": "andong",
+      "name": "안동시",
+      "province": "경상북도",
+      "zone": "경상",
+      "popular": true,
+      "items": [
+        { "name": "안동간고등어(순살)", "points": 30000, "rep": true },
+        { "name": "안동양반쌀 10kg(영호진미)", "points": 30000 },
+        { "name": "명품안동소주 프리미엄 선물세트", "points": 30000 },
+        { "name": "풍산김치 세트 3kg", "points": 30000 },
+        { "name": "월영교달빵 10입", "points": 30000 }
+      ]
+    },
+    {
+      "id": "gyeongju",
+      "name": "경주시",
+      "province": "경상북도",
+      "zone": "경상",
+      "popular": true,
+      "items": [
+        { "name": "이사금 경주쌀 10kg(2026년산)", "points": 30000 },
+        { "name": "경주천년한우 실속세트 0.8kg", "points": 30000, "rep": true },
+        { "name": "단석가 찰보리빵 30개", "points": 30000, "rep": true },
+        { "name": "이상복 경주빵 30개입", "points": 30000 },
+        { "name": "경주교동법주 송학 1호", "points": 43500 }
+      ]
+    },
+    {
+      "id": "sangju",
+      "name": "상주시",
+      "province": "경상북도",
+      "zone": "경상",
+      "popular": false,
+      "items": [
+        { "name": "상주곶감 반건시 30입", "points": 30000 },
+        { "name": "상주곶감 혼합3구(반건시20입/건시10입)", "points": 30000 },
+        { "name": "상주곶감 천년고수 4호(건시36입)", "points": 30000 },
+        { "name": "명실상감한우 선물세트", "points": 30000, "from": true },
+        { "name": "상주화폐(선불카드형)", "points": 30000 }
+      ]
+    },
+    {
+      "id": "tongyeong",
+      "name": "통영시",
+      "province": "경상남도",
+      "zone": "경상",
+      "popular": true,
+      "items": [
+        { "name": "한산섬 은빛멸치 명품세트 1호", "points": 30000 },
+        { "name": "한산섬 은빛멸치 명품세트 2호", "points": 50000 },
+        { "name": "한산섬 은빛멸치 명품세트 3호", "points": 70000 },
+        { "name": "통영나전칠기 수저세트", "points": 60000 },
+        { "name": "멍게 혼합 선물세트", "points": 25000 }
+      ]
+    },
+    {
+      "id": "hadong",
+      "name": "하동군",
+      "province": "경상남도",
+      "zone": "경상",
+      "popular": false,
+      "items": [
+        { "name": "일구다 하동 녹차 세작(40g)", "points": 30000 },
+        { "name": "하동전통한과 선물세트", "points": 34500 },
+        { "name": "하동축산농협 한우고기곰탕 5팩", "points": 30000 },
+        { "name": "하동 재첩진국 500g×5팩", "points": 30000 },
+        { "name": "하동 케이블카 일반캐빈 왕복 2매", "points": 30000 }
+      ]
+    },
+    {
+      "id": "jeju",
+      "name": "제주특별자치도",
+      "province": "제주특별자치도",
+      "zone": "제주",
+      "popular": true,
+      "items": [
+        { "name": "탐라인 돼지고기 1kg 선물세트", "points": 30000 },
+        { "name": "제주 명품 은갈치 선물세트(12토막)", "points": 30000 },
+        { "name": "제주삼다수 2L×30펫", "points": 30000 },
+        { "name": "제주올레길 치즈 세트", "points": 30000 },
+        { "name": "수산물꾸러미(갈치·굴비·고등어)", "points": 30000 }
+      ]
+    }
+  ]
+}

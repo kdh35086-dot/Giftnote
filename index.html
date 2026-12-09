@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>절세·혜택 계산기 | 오늘의 혜택 노트</title>
-<meta name="description" content="2026년 세법 기준 고향사랑기부제 세액공제·답례품 계산기와 연말정산 신용카드 소득공제(카드 황금비율) 계산기. 기부금과 카드 사용액을 넣으면 세액공제와 실질 부담액을 바로 계산합니다.">
+<title>절세·혜택 계산기 + 지역별 답례품 | 오늘의 혜택 노트</title>
+<meta name="description" content="2026년 세법 기준 고향사랑기부제 세액공제·답례품 계산기와 지역별 대표 답례품 안내(23개 지역 · 횡성 한우, 안동 간고등어, 완도 전복, 통영 멸치, 제주 은갈치 등), 연말정산 신용카드 소득공제(카드 황금비율) 계산기. 기부금과 카드 사용액을 넣으면 세액공제와 실질 부담액을 바로 계산합니다.">
 <meta name="theme-color" content="#0e2a3d">
 <meta property="og:type" content="website">
-<meta property="og:title" content="절세·혜택 계산기 | 오늘의 혜택 노트">
-<meta property="og:description" content="2026년 기준 고향사랑기부제 세액공제·답례품 계산기와 연말정산 카드 황금비율 계산기.">
+<meta property="og:title" content="절세·혜택 계산기 + 지역별 답례품 | 오늘의 혜택 노트">
+<meta property="og:description" content="2026년 기준 고향사랑기부제 세액공제·답례품 계산기, 23개 지역 대표 답례품 안내, 연말정산 카드 황금비율 계산기.">
 <meta property="og:site_name" content="오늘의 혜택 노트">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e2a3d'/%3E%3Crect x='14' y='18' width='36' height='30' rx='6' fill='%2317b8a6'/%3E%3Crect x='20' y='25' width='24' height='4' rx='2' fill='%230e2a3d'/%3E%3Crect x='20' y='33' width='14' height='4' rx='2' fill='%230e2a3d'/%3E%3C/svg%3E">
 <style>
@@ -312,6 +312,62 @@
   }
   .reset:hover{color:var(--navy)}
 
+  /* ---------- 지역별 답례품 ---------- */
+  .region-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;
+    margin-top:16px;padding-top:15px;border-top:1px dashed var(--line);
+  }
+  .region-name{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .region-gift{
+    font-size:11.5px;font-weight:800;color:var(--mint-2);
+    background:var(--mint-wash);border:1px solid rgba(23,184,166,.24);
+    padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums;
+  }
+  .region-hint{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .gift-list{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:8px}
+  .gift-item{
+    background:#fbfcfb;border:1px solid var(--line);border-radius:12px;
+    padding:11px 12px;
+  }
+  .gift-item.is-ok{background:var(--mint-wash);border-color:rgba(23,184,166,.32)}
+  .gift-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .gift-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.4}
+  .gift-name .rep{
+    display:inline-block;margin-left:5px;font-size:10px;font-weight:800;vertical-align:1px;
+    color:#0b6f65;background:#d9f4ee;border-radius:5px;padding:1px 5px;
+  }
+  .gift-pts{
+    flex:0 0 auto;font-size:14px;font-weight:800;color:var(--navy);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .gift-tag{display:block;margin-top:4px;font-size:11px;font-weight:700;color:var(--muted)}
+  .gift-tag.ok{color:var(--mint-2)}
+  .region-note{margin-top:11px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+  .region-note strong{color:#7a6231}
+  .goto-mall{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:13px;padding:13px 15px;border-radius:13px;
+    background:var(--navy);color:#eaf4f2;text-decoration:none;
+    font-size:13.5px;font-weight:800;box-shadow:0 8px 20px rgba(14,42,61,.16);
+  }
+  .goto-mall .arrow{color:#5fe3cf;font-weight:800}
+  .goto-mall:active{transform:translateY(1px)}
+
+  .sum-zone{margin-top:16px}
+  .sum-zone:first-of-type{margin-top:6px}
+  .sum-zone h3{
+    margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--mint-2);
+    letter-spacing:.02em;
+  }
+  .sum-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .sum-list li{
+    padding:9px 0;border-bottom:1px solid #f0f4f1;
+    font-size:12px;color:var(--muted);line-height:1.6;
+  }
+  .sum-list li strong{display:block;font-size:12.5px;color:var(--navy);font-weight:800;margin-bottom:2px}
+  .sum-list li .p{color:var(--mint-2);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sum-list li .dot{color:#c3d0cd;margin:0 4px}
+
   /* ---------- footer ---------- */
   footer.site{
     margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
@@ -453,6 +509,118 @@
           </ul>
         </div>
       </details>
+    </div>
+
+    <!-- ===== 지역별 대표 답례품 찾기 ===== -->
+    <div class="card" id="regions">
+      <span class="badge">지역별 답례품 찾기</span>
+      <h2>내가 기부할 지역엔 어떤 답례품이 있을까?</h2>
+      <p class="card-desc">권역이나 지자체를 고르면 고향사랑e음에 등록된 대표 답례품과 필요한 포인트를 보여 드립니다. 위에서 계산한 답례품 포인트로 지금 받을 수 있는지도 함께 표시합니다.</p>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="field-label" for="zoneSelect">권역</label>
+          <div class="input-wrap">
+            <select class="input" id="zoneSelect">
+              <option value="전체">전체</option>
+              <option value="수도권">수도권</option>
+              <option value="강원">강원</option>
+              <option value="충청">충청</option>
+              <option value="전라">전라</option>
+              <option value="경상">경상</option>
+              <option value="제주">제주</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="regionSelect">지자체</label>
+          <div class="input-wrap">
+            <select class="input" id="regionSelect"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips" id="popularChips" aria-label="인기 지역 빠른 선택"></div>
+
+      <div id="regionResult" aria-live="polite">
+        <div class="region-head">
+          <span class="region-name" id="regionName">횡성군</span>
+          <span class="region-gift" id="regionGift">내 포인트 60,000P</span>
+        </div>
+        <p class="region-hint" id="regionHint"></p>
+        <ul class="gift-list" id="giftList"></ul>
+      </div>
+
+      <p class="region-note">
+        <strong>대표 답례품 예시</strong>이며 포인트·구성·재고는 수시로 변동될 수 있습니다. 최신 정보와 실제 신청은 고향사랑e음에서 확인하세요. (최종 확인일 2026.12.09)<br>
+        <strong>주민등록상 본인 주소지(시·도 및 시·군·구)에는 기부할 수 없습니다.</strong>
+      </p>
+
+      <a class="goto-mall" href="https://ilovegohyang.go.kr" target="_blank" rel="noopener">
+        <span>고향사랑e음 공식 답례품몰에서 확인하기</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <!-- ===== 전국 지역별 답례품 요약 (정적 콘텐츠) ===== -->
+    <div class="card" id="region-summary">
+      <span class="badge thin">한눈에 보기</span>
+      <h2>전국 23개 지역 대표 답례품 요약</h2>
+      <p class="card-desc">고향사랑e음 답례품몰에서 2026년 12월 9일 확인한 지역별 대표 품목과 포인트입니다. 같은 포인트라도 지역마다 고를 수 있는 품목이 다릅니다.</p>
+      <!-- REGIONS-STATIC-START --><div class="sum-zone">
+        <h3>수도권 (서울·경기·인천)</h3>
+        <ul class="sum-list">
+          <li><strong>서울특별시</strong>모바일 서울사랑상품권 1만원권 <span class="p">10,000P</span> <span class="dot">·</span> 경복궁 자경전 꽃담 스카프 2set <span class="p">30,000P</span> <span class="dot">·</span> N서울타워 전망대 2인 입장권 <span class="p">30,000P</span> <span class="dot">·</span> 서울시티투어버스 일일탑승권 <span class="p">23,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>경기도 김포시</strong>김포원조할매 참기름 270ml <span class="p">30,000P</span> <span class="dot">·</span> 김포원조할매 참·들기름 세트 <span class="p">30,000P</span> <span class="dot">·</span> 대운찬 멸치 선물세트 <span class="p">30,000P</span> <span class="dot">·</span> 우리쌀 수제쿠키 세트 <span class="p">30,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>경기도 가평군</strong>가평사랑상품권 <span class="p">30,000P</span> <span class="dot">·</span> 가평잣만주 선물세트 <span class="p">30,000P</span> <span class="dot">·</span> 가평잣 2캔세트(백잣 110g×2) <span class="p">44,000P</span> <span class="dot">·</span> 친환경 청정가평쌀 10kg <span class="p">38,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>인천광역시 강화군</strong>강화섬쌀 고시히카리 4kg <span class="p">15,000P</span> <span class="dot">·</span> 순무쏨땀 세트(순무쏨땀+순무라페) <span class="p">30,000P</span> <span class="dot">·</span> 강화화문석 자리 컴받침 <span class="p">30,000P</span> <span class="dot">·</span> 강화섬약쑥환 250g <span class="p">40,000P</span></li>
+        </ul>
+      </div>
+      <div class="sum-zone">
+        <h3>강원</h3>
+        <ul class="sum-list">
+          <li><strong>강원특별자치도 횡성군</strong>횡성한우 1등급 등심 300g <span class="p">30,000P</span> <span class="dot">·</span> 횡성축협한우 정육세트(1++) <span class="p">30,000P</span> <span class="dot">·</span> 횡성쌀 어사진미(삼광미) 4kg <span class="p">19,000P</span> <span class="dot">·</span> 늘해랑 들기름 선물세트 <span class="p">60,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>강원특별자치도 춘천시</strong>춘천웰빙닭갈비 2kg <span class="p">30,000P</span> <span class="dot">·</span> 춘천숯불닭갈비 2set <span class="p">30,000P</span> <span class="dot">·</span> 봄내커피 드립백 세트 B(30개) <span class="p">30,000P</span> <span class="dot">·</span> 김쌤 수제김 <span class="p">30,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>강원특별자치도 평창군</strong>오미자진액세트 500ml×2 <span class="p">30,000P</span> <span class="dot">·</span> 봉평메밀 선물세트 <span class="p">30,000P</span> <span class="dot">·</span> 대관령한우 정육세트(국거리+불고기) <span class="p">50,000P</span> <span class="dot">·</span> 평창 황태선물세트 <span class="p">60,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>강원특별자치도 정선군</strong>원조 수리취 찹쌀떡 1.5kg(30개) <span class="p">30,000P</span> <span class="dot">·</span> 정선 명이절임 선물세트 <span class="p">30,000P</span> <span class="dot">·</span> 동트는농가 약콩 된장·고추장 세트 <span class="p">30,000P</span> <span class="dot">·</span> 정선곤드레 건채 100g×3 <span class="p">30,000P</span> <span class="dot">·</span> 외 1개</li>
+        </ul>
+      </div>
+      <div class="sum-zone">
+        <h3>충청 (충남·충북)</h3>
+        <ul class="sum-list">
+          <li><strong>충청남도 예산군</strong>사과즙 110ml×30팩 <span class="p">30,000P</span> <span class="dot">·</span> 예산황토사과 4kg <span class="p">50,000P</span> <span class="dot">·</span> 형님전통식품 장류 2종세트 <span class="p">30,000P</span> <span class="dot">·</span> 예산샘골 예산사랑 선물세트 1호 <span class="p">40,000P</span></li>
+          <li><strong>충청남도 홍성군</strong>광천별맛김 식탁김 12봉 <span class="p">11,000P</span> <span class="dot">·</span> 도라지 용각청 120g <span class="p">30,000P</span> <span class="dot">·</span> 도라지 조청 1.2kg <span class="p">30,000P</span> <span class="dot">·</span> 광천맛김 캔 9호 선물세트 <span class="p">70,000P</span></li>
+          <li><strong>충청남도 금산군</strong>금산인삼주 금설(35%) 375ml <span class="p">30,000P</span> <span class="dot">·</span> 금산인삼주 한뿌리세트 375ml×3 <span class="p">54,000P</span> <span class="dot">·</span> 발효 홍삼정과 500g <span class="p">50,000P</span> <span class="dot">·</span> 고려홍삼진액 80ml×60포 <span class="p">60,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>충청북도 음성군</strong>음성행복페이 <span class="p">10,000P</span> <span class="dot">·</span> 음성축협 한우 양지·국거리 <span class="p">30,000P</span> <span class="dot">·</span> 한금령벌꿀 스틱 15g×60 <span class="p">30,000P</span> <span class="dot">·</span> 음성 청결 고춧가루 500g <span class="p">15,000P</span> <span class="dot">·</span> 외 1개</li>
+        </ul>
+      </div>
+      <div class="sum-zone">
+        <h3>전라 (전북·전남광주)</h3>
+        <ul class="sum-list">
+          <li><strong>전남광주통합특별시 완도군</strong>완도 활전복 실속 선물세트 <span class="p">30,000P</span> <span class="dot">·</span> 완도쌀 5kg <span class="p">18,000P</span> <span class="dot">·</span> 완도전복차우더 5봉 선물세트 <span class="p">30,000P</span> <span class="dot">·</span> 장보고의꿈 황칠약주 500ml <span class="p">30,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>전남광주통합특별시 신안군</strong>1004섬신안상품권 <span class="p">10,000P</span> <span class="dot">·</span> 1004섬바나나 2.5kg <span class="p">30,000P</span> <span class="dot">·</span> 신안 1004굴(개체굴) <span class="p">30,000P</span> <span class="dot">·</span> 럭셔리 요트투어 2인 이용권 <span class="p">30,000P</span></li>
+          <li><strong>전북특별자치도 순창군</strong>강순옥 명인 순창찹쌀고추장 1kg <span class="p">28,000P</span> <span class="dot">·</span> 순창장본가 조선간장 1L <span class="p">11,000P</span> <span class="dot">·</span> 성가정 전통찹쌀고추장 <span class="p">19,400P</span> <span class="dot">·</span> 순창 동계농협 신동진쌀 10kg <span class="p">33,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>전북특별자치도 고창군</strong>고창군수협 풍천장어 <span class="p">30,000P</span> <span class="dot">·</span> 고창풍천장어탕 650g×3 <span class="p">30,000P</span> <span class="dot">·</span> 조은장어 고창 초벌장어 <span class="p">30,000P</span> <span class="dot">·</span> 웰파크시티 휴스파 2인 입장권 <span class="p">30,000P</span></li>
+          <li><strong>전남광주통합특별시 여수시</strong>여수 돌산갓김치 3kg <span class="p">30,000P</span> <span class="dot">·</span> 돌산갓김치 2kg+고들빼기김치 2kg <span class="p">45,000P</span> <span class="dot">·</span> 여수별곡 발아현미 5kg <span class="p">30,000P</span> <span class="dot">·</span> 아라햇멸치 선물세트 <span class="p">15,000P</span></li>
+        </ul>
+      </div>
+      <div class="sum-zone">
+        <h3>경상 (경북·경남)</h3>
+        <ul class="sum-list">
+          <li><strong>경상북도 안동시</strong>안동간고등어(순살) <span class="p">30,000P</span> <span class="dot">·</span> 안동양반쌀 10kg(영호진미) <span class="p">30,000P</span> <span class="dot">·</span> 명품안동소주 프리미엄 선물세트 <span class="p">30,000P</span> <span class="dot">·</span> 풍산김치 세트 3kg <span class="p">30,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>경상북도 경주시</strong>경주천년한우 실속세트 0.8kg <span class="p">30,000P</span> <span class="dot">·</span> 단석가 찰보리빵 30개 <span class="p">30,000P</span> <span class="dot">·</span> 이사금 경주쌀 10kg(2026년산) <span class="p">30,000P</span> <span class="dot">·</span> 이상복 경주빵 30개입 <span class="p">30,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>경상북도 상주시</strong>상주곶감 반건시 30입 <span class="p">30,000P</span> <span class="dot">·</span> 상주곶감 혼합3구(반건시20입/건시10입) <span class="p">30,000P</span> <span class="dot">·</span> 상주곶감 천년고수 4호(건시36입) <span class="p">30,000P</span> <span class="dot">·</span> 명실상감한우 선물세트 <span class="p">30,000P~</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>경상남도 통영시</strong>한산섬 은빛멸치 명품세트 1호 <span class="p">30,000P</span> <span class="dot">·</span> 한산섬 은빛멸치 명품세트 2호 <span class="p">50,000P</span> <span class="dot">·</span> 한산섬 은빛멸치 명품세트 3호 <span class="p">70,000P</span> <span class="dot">·</span> 통영나전칠기 수저세트 <span class="p">60,000P</span> <span class="dot">·</span> 외 1개</li>
+          <li><strong>경상남도 하동군</strong>일구다 하동 녹차 세작(40g) <span class="p">30,000P</span> <span class="dot">·</span> 하동전통한과 선물세트 <span class="p">34,500P</span> <span class="dot">·</span> 하동축산농협 한우고기곰탕 5팩 <span class="p">30,000P</span> <span class="dot">·</span> 하동 재첩진국 500g×5팩 <span class="p">30,000P</span> <span class="dot">·</span> 외 1개</li>
+        </ul>
+      </div>
+      <div class="sum-zone">
+        <h3>제주</h3>
+        <ul class="sum-list">
+          <li><strong>제주특별자치도</strong>탐라인 돼지고기 1kg 선물세트 <span class="p">30,000P</span> <span class="dot">·</span> 제주 명품 은갈치 선물세트(12토막) <span class="p">30,000P</span> <span class="dot">·</span> 제주삼다수 2L×30펫 <span class="p">30,000P</span> <span class="dot">·</span> 제주올레길 치즈 세트 <span class="p">30,000P</span> <span class="dot">·</span> 외 1개</li>
+        </ul>
+      </div><!-- REGIONS-STATIC-END -->
+      <p class="region-note">표시한 포인트는 기본 구성 기준이며 옵션·중량에 따라 달라질 수 있습니다. 답례품 포인트는 기부액의 30% 한도로 지급되고, 기부한 지역의 답례품에만 사용할 수 있습니다.</p>
     </div>
   </section>
 
@@ -717,6 +885,147 @@
   function clampGift(v) {
     return Math.min(MAX_GIFT, Math.max(0, v));
   }
+  function pts(n) {
+    return Math.round(n).toLocaleString('ko-KR') + 'P';
+  }
+
+  /* ---------- 지역별 대표 답례품 ---------- */
+  /* 고향사랑e음 답례품몰에서 2026-12-09 확인. regions.json과 동기화됩니다. */
+  var REGIONS = /*REGIONS-DATA-START*/[
+    {id:"seoul",name:"서울특별시",province:"서울특별시",zone:"수도권",popular:true,items:[{name:"모바일 서울사랑상품권 1만원권",points:10000},{name:"경복궁 자경전 꽃담 스카프 2set",points:30000},{name:"N서울타워 전망대 2인 입장권",points:30000},{name:"서울시티투어버스 일일탑승권",points:23000},{name:"한강유람선 달빛뮤직크루즈",points:26900}]},
+    {id:"gimpo",name:"김포시",province:"경기도",zone:"수도권",popular:true,items:[{name:"김포원조할매 참기름 270ml",points:30000},{name:"김포원조할매 참·들기름 세트",points:30000},{name:"대운찬 멸치 선물세트",points:30000},{name:"우리쌀 수제쿠키 세트",points:30000},{name:"김포금쌀과자 종합선물세트",points:15000}]},
+    {id:"gapyeong",name:"가평군",province:"경기도",zone:"수도권",items:[{name:"가평사랑상품권",points:30000},{name:"가평잣만주 선물세트",points:30000},{name:"가평잣 2캔세트(백잣 110g×2)",points:44000},{name:"친환경 청정가평쌀 10kg",points:38000},{name:"가평 관광지 순환버스 당일권",points:8000}]},
+    {id:"ganghwa",name:"강화군",province:"인천광역시",zone:"수도권",items:[{name:"강화섬쌀 고시히카리 4kg",points:15000},{name:"순무쏨땀 세트(순무쏨땀+순무라페)",points:30000},{name:"강화화문석 자리 컴받침",points:30000},{name:"강화섬약쑥환 250g",points:40000}]},
+    {id:"hoengseong",name:"횡성군",province:"강원특별자치도",zone:"강원",popular:true,items:[{name:"횡성한우 1등급 등심 300g",points:30000,rep:true},{name:"횡성축협한우 정육세트(1++)",points:30000,rep:true},{name:"횡성쌀 어사진미(삼광미) 4kg",points:19000},{name:"늘해랑 들기름 선물세트",points:60000},{name:"늘해랑 고춧가루 선물세트",points:64000}]},
+    {id:"chuncheon",name:"춘천시",province:"강원특별자치도",zone:"강원",popular:true,items:[{name:"춘천웰빙닭갈비 2kg",points:30000,rep:true},{name:"춘천숯불닭갈비 2set",points:30000},{name:"봄내커피 드립백 세트 B(30개)",points:30000},{name:"김쌤 수제김",points:30000},{name:"산천애 사과애플즙",points:30000}]},
+    {id:"pyeongchang",name:"평창군",province:"강원특별자치도",zone:"강원",items:[{name:"오미자진액세트 500ml×2",points:30000},{name:"봉평메밀 선물세트",points:30000},{name:"대관령한우 정육세트(국거리+불고기)",points:50000},{name:"평창 황태선물세트",points:60000},{name:"평창보배목장 유제품 A세트",points:30000}]},
+    {id:"jeongseon",name:"정선군",province:"강원특별자치도",zone:"강원",items:[{name:"원조 수리취 찹쌀떡 1.5kg(30개)",points:30000,rep:true},{name:"정선 명이절임 선물세트",points:30000},{name:"동트는농가 약콩 된장·고추장 세트",points:30000},{name:"정선곤드레 건채 100g×3",points:30000},{name:"동강전망자연휴양림 이용권",points:30000}]},
+    {id:"yesan",name:"예산군",province:"충청남도",zone:"충청",popular:true,items:[{name:"사과즙 110ml×30팩",points:30000},{name:"예산황토사과 4kg",points:50000},{name:"형님전통식품 장류 2종세트",points:30000},{name:"예산샘골 예산사랑 선물세트 1호",points:40000}]},
+    {id:"hongseong",name:"홍성군",province:"충청남도",zone:"충청",items:[{name:"광천별맛김 식탁김 12봉",points:11000},{name:"도라지 용각청 120g",points:30000},{name:"도라지 조청 1.2kg",points:30000},{name:"광천맛김 캔 9호 선물세트",points:70000}]},
+    {id:"geumsan",name:"금산군",province:"충청남도",zone:"충청",popular:true,items:[{name:"금산인삼주 금설(35%) 375ml",points:30000,rep:true},{name:"금산인삼주 한뿌리세트 375ml×3",points:54000},{name:"발효 홍삼정과 500g",points:50000},{name:"고려홍삼진액 80ml×60포",points:60000},{name:"만인산농협 삼겹살 채소꾸러미",points:30000}]},
+    {id:"eumseong",name:"음성군",province:"충청북도",zone:"충청",items:[{name:"음성행복페이",points:10000},{name:"음성축협 한우 양지·국거리",points:30000},{name:"한금령벌꿀 스틱 15g×60",points:30000},{name:"음성 청결 고춧가루 500g",points:15000},{name:"우리 땅 우리 농산물 꾸러미",points:30000}]},
+    {id:"wando",name:"완도군",province:"전남광주통합특별시",zone:"전라",popular:true,items:[{name:"완도 활전복 실속 선물세트",points:30000},{name:"완도쌀 5kg",points:18000},{name:"완도전복차우더 5봉 선물세트",points:30000},{name:"장보고의꿈 황칠약주 500ml",points:30000},{name:"황칠진액골드",points:60000}]},
+    {id:"sinan",name:"신안군",province:"전남광주통합특별시",zone:"전라",items:[{name:"1004섬신안상품권",points:10000},{name:"1004섬바나나 2.5kg",points:30000},{name:"신안 1004굴(개체굴)",points:30000},{name:"럭셔리 요트투어 2인 이용권",points:30000}]},
+    {id:"sunchang",name:"순창군",province:"전북특별자치도",zone:"전라",popular:true,items:[{name:"강순옥 명인 순창찹쌀고추장 1kg",points:28000},{name:"순창장본가 조선간장 1L",points:11000},{name:"성가정 전통찹쌀고추장",points:19400},{name:"순창 동계농협 신동진쌀 10kg",points:33000},{name:"순창권역 숙박시설 이용권",points:30000}]},
+    {id:"gochang",name:"고창군",province:"전북특별자치도",zone:"전라",items:[{name:"고창군수협 풍천장어",points:30000,rep:true},{name:"고창풍천장어탕 650g×3",points:30000},{name:"조은장어 고창 초벌장어",points:30000},{name:"웰파크시티 휴스파 2인 입장권",points:30000}]},
+    {id:"yeosu",name:"여수시",province:"전남광주통합특별시",zone:"전라",popular:true,items:[{name:"여수 돌산갓김치 3kg",points:30000},{name:"돌산갓김치 2kg+고들빼기김치 2kg",points:45000},{name:"여수별곡 발아현미 5kg",points:30000},{name:"아라햇멸치 선물세트",points:15000}]},
+    {id:"andong",name:"안동시",province:"경상북도",zone:"경상",popular:true,items:[{name:"안동간고등어(순살)",points:30000,rep:true},{name:"안동양반쌀 10kg(영호진미)",points:30000},{name:"명품안동소주 프리미엄 선물세트",points:30000},{name:"풍산김치 세트 3kg",points:30000},{name:"월영교달빵 10입",points:30000}]},
+    {id:"gyeongju",name:"경주시",province:"경상북도",zone:"경상",popular:true,items:[{name:"이사금 경주쌀 10kg(2026년산)",points:30000},{name:"경주천년한우 실속세트 0.8kg",points:30000,rep:true},{name:"단석가 찰보리빵 30개",points:30000,rep:true},{name:"이상복 경주빵 30개입",points:30000},{name:"경주교동법주 송학 1호",points:43500}]},
+    {id:"sangju",name:"상주시",province:"경상북도",zone:"경상",items:[{name:"상주곶감 반건시 30입",points:30000},{name:"상주곶감 혼합3구(반건시20입/건시10입)",points:30000},{name:"상주곶감 천년고수 4호(건시36입)",points:30000},{name:"명실상감한우 선물세트",points:30000,from:true},{name:"상주화폐(선불카드형)",points:30000}]},
+    {id:"tongyeong",name:"통영시",province:"경상남도",zone:"경상",popular:true,items:[{name:"한산섬 은빛멸치 명품세트 1호",points:30000},{name:"한산섬 은빛멸치 명품세트 2호",points:50000},{name:"한산섬 은빛멸치 명품세트 3호",points:70000},{name:"통영나전칠기 수저세트",points:60000},{name:"멍게 혼합 선물세트",points:25000}]},
+    {id:"hadong",name:"하동군",province:"경상남도",zone:"경상",items:[{name:"일구다 하동 녹차 세작(40g)",points:30000},{name:"하동전통한과 선물세트",points:34500},{name:"하동축산농협 한우고기곰탕 5팩",points:30000},{name:"하동 재첩진국 500g×5팩",points:30000},{name:"하동 케이블카 일반캐빈 왕복 2매",points:30000}]},
+    {id:"jeju",name:"제주특별자치도",province:"제주특별자치도",zone:"제주",popular:true,items:[{name:"탐라인 돼지고기 1kg 선물세트",points:30000},{name:"제주 명품 은갈치 선물세트(12토막)",points:30000},{name:"제주삼다수 2L×30펫",points:30000},{name:"제주올레길 치즈 세트",points:30000},{name:"수산물꾸러미(갈치·굴비·고등어)",points:30000}]}
+  ]/*REGIONS-DATA-END*/;
+
+  var zoneSel = document.getElementById('zoneSelect');
+  var regionSel = document.getElementById('regionSelect');
+  var regionNameEl = document.getElementById('regionName');
+  var regionGiftEl = document.getElementById('regionGift');
+  var regionHintEl = document.getElementById('regionHint');
+  var giftListEl = document.getElementById('giftList');
+  var popularChipsEl = document.getElementById('popularChips');
+
+  function regionById(id) {
+    for (var i = 0; i < REGIONS.length; i++) {
+      if (REGIONS[i].id === id) return REGIONS[i];
+    }
+    return REGIONS[0];
+  }
+  function regionsForZone(zone) {
+    return REGIONS.filter(function (r) { return zone === '전체' || r.zone === zone; });
+  }
+  function fillRegionSelect(zone, wantId) {
+    var list = regionsForZone(zone);
+    var keep = regionSel.value;
+    regionSel.innerHTML = '';
+    list.forEach(function (r) {
+      var o = document.createElement('option');
+      o.value = r.id;
+      o.textContent = r.province === r.name ? r.name : r.province + ' ' + r.name;
+      regionSel.appendChild(o);
+    });
+    var target = wantId || keep;
+    var has = list.some(function (r) { return r.id === target; });
+    regionSel.value = has ? target : (list[0] ? list[0].id : '');
+  }
+  /* 해당 포인트를 모으려면 필요한 기부액(1만 원 단위 올림) */
+  function donationFor(points) {
+    return Math.ceil(points / 0.3 / 10000) * 10000;
+  }
+  function renderRegions() {
+    if (!regionSel.value) return;
+    var r = regionById(regionSel.value);
+    var my = giftCalc(clampGift(num(giftInput)), disaster).gift;
+    var avail = 0;
+
+    regionNameEl.textContent = r.province === r.name ? r.name : r.province + ' ' + r.name;
+    regionGiftEl.textContent = '내 포인트 ' + pts(my);
+
+    giftListEl.innerHTML = '';
+    r.items.forEach(function (it) {
+      var ok = my > 0 && it.points <= my;
+      if (ok) avail++;
+      var tag;
+      if (ok) {
+        tag = '지금 포인트로 받을 수 있습니다';
+      } else if (my > 0) {
+        tag = pts(it.points - my) + ' 더 필요 · 기부 ' + won(donationFor(it.points)) + '이면 가능';
+      } else {
+        tag = '기부 ' + won(donationFor(it.points)) + '이면 받을 수 있습니다';
+      }
+      var li = document.createElement('li');
+      li.className = 'gift-item' + (ok ? ' is-ok' : '');
+      li.innerHTML =
+        '<div class="gift-top">' +
+          '<span class="gift-name">' + it.name + (it.rep ? '<span class="rep">대표</span>' : '') + '</span>' +
+          '<span class="gift-pts">' + pts(it.points) + (it.from ? '~' : '') + '</span>' +
+        '</div>' +
+        '<span class="gift-tag' + (ok ? ' ok' : '') + '">' + tag + '</span>';
+      giftListEl.appendChild(li);
+    });
+
+    if (my > 0) {
+      regionHintEl.textContent = avail > 0
+        ? '지금 입력한 기부액으로 쌓이는 ' + pts(my) + ' 중 ' + avail + '개 품목을 바로 받을 수 있습니다. (같은 지역 포인트는 5년간 모아 쓸 수 있습니다.)'
+        : '지금 입력한 기부액으로는 ' + pts(my) + '가 쌓입니다. 아래처럼 조금 더 기부하면 받을 수 있습니다.';
+    } else {
+      regionHintEl.textContent = '위 계산기에 기부 금액을 입력하면 지금 포인트로 받을 수 있는 품목이 표시됩니다. 답례품 포인트는 기부액의 30%입니다(10만 원 → 3만 P).';
+    }
+  }
+  function syncRegionChips() {
+    Array.prototype.forEach.call(popularChipsEl.querySelectorAll('.chip'), function (c) {
+      c.classList.toggle('is-on', c.getAttribute('data-region') === regionSel.value);
+    });
+  }
+  function selectRegion(id) {
+    var r = regionById(id);
+    zoneSel.value = r.zone;
+    fillRegionSelect(r.zone, id);
+    renderRegions();
+    syncRegionChips();
+  }
+  (function initRegions() {
+    REGIONS.filter(function (r) { return r.popular; }).forEach(function (r) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.setAttribute('data-region', r.id);
+      b.textContent = r.name;
+      b.addEventListener('click', function () { selectRegion(r.id); });
+      popularChipsEl.appendChild(b);
+    });
+    fillRegionSelect('전체', 'hoengseong');
+  })();
+
+  zoneSel.addEventListener('change', function () {
+    fillRegionSelect(zoneSel.value, null);
+    renderRegions();
+    syncRegionChips();
+  });
+  regionSel.addEventListener('change', function () {
+    renderRegions();
+    syncRegionChips();
+  });
 
   /* ---------- tabs ---------- */
   var tabs = [document.getElementById('tab-1'), document.getElementById('tab-2')];
@@ -806,6 +1115,8 @@
     chips.forEach(function (c) {
       c.classList.toggle('is-on', parseInt(c.dataset.amount, 10) === v);
     });
+
+    renderRegions();
   }
 
   giftInput.addEventListener('input', function () {
