@@ -200,6 +200,7 @@
   }
   .ev-meta .t{color:var(--navy-2);font-weight:800}
   .ev-meta .sep{margin:0 5px;color:#c7d3d0}
+  .ev-meta .reserve{color:#8a6a2a;font-weight:800}
   .ev-note{margin:7px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
   .ev-tip{
     margin:8px 0 0;font-size:11.5px;line-height:1.6;color:#4d6a63;
@@ -551,7 +552,7 @@
           <tr class="hi">
             <td class="nm">서울라이트 DDP</td>
             <td class="pr">12.11~1.31<br>(메인 12.17~12.31)</td>
-            <td class="tm">18:00~22:00<br>금·토·12.24~25 23:00까지</td>
+            <td class="tm">18:00~22:00<br>금·토·12.24~25 23:00까지<br>12.31 새해맞이 카운트다운</td>
             <td>동대문디자인플라자</td>
             <td>무료</td>
           </tr>
@@ -806,6 +807,7 @@ var WF = (function () {
       tip: '12.17~31 메인 기간이 가장 화려하고, 12.31에는 새해맞이 카운트다운과 불꽃쇼가 함께 열립니다.',
       fit: ['couple', 'friends', 'solo', 'family'],
       hours: function (d) {
+        if (d === '2026-12-31') return { text: '18:00~22:00 · 자정 카운트다운', iv: [[1080, 1440]] };
         var late = friSat(d) || d === '2026-12-24' || d === '2026-12-25';
         return late ? { text: '18:00~23:00', iv: [[1080, 1380]] }
                     : { text: '18:00~22:00', iv: [[1080, 1320]] };
@@ -1016,7 +1018,7 @@ var WF = (function () {
     {
       id: 'countdown', title: '서울라이트 → 보신각 제야의 종 → DDP 카운트다운',
       legs: ['light-gw', 'bell', 'ddp'],
-      duration: '약 3시간 (22:00~01:00)', fee: '무료', move: '광화문→보신각 도보 10분, 보신각→DDP 지하철 2호선 2정거장',
+      duration: '약 3시간 (21:30~01:00)', fee: '무료', move: '광화문→보신각 도보 10분, 보신각→DDP 지하철 2호선 2정거장',
       slots: ['night'], fit: ALL,
       note: '12.31 하루만 가능한 연말 코스입니다. 23:15 타종 전에 보신각에 도착해야 하고, DDP 불꽃쇼는 자정을 넘겨 진행됩니다.'
     },
@@ -1143,13 +1145,13 @@ var WF = (function () {
   }
 
   function evCard(e, st) {
-    var tag = e.reserve ? '<span class="ev-tag">' + esc(e.reserve) + '</span>' : '';
+    var tag = e.reserve ? '<span class="sep">·</span><span class="reserve">' + esc(e.reserve) + '</span>' : '';
     return '<article class="ev on">' +
-      '<div class="ev-h"><h4>' + esc(e.name) + tag + '</h4>' +
+      '<div class="ev-h"><h4>' + esc(e.name) + '</h4>' +
       '<span class="state on">운영 중</span></div>' +
       '<p class="ev-meta"><span class="t">' + esc(st.text) + '</span>' +
       '<span class="sep">·</span>' + esc(e.place) +
-      '<span class="sep">·</span>' + esc(e.fee) + '</p>' +
+      '<span class="sep">·</span>' + esc(e.fee) + tag + '</p>' +
       '<p class="ev-note">' + esc(e.note) + '</p>' +
       (e.tip ? '<p class="ev-tip"><b>Tip.</b> ' + esc(e.tip) + '</p>' : '') +
       '</article>';
@@ -1220,7 +1222,7 @@ var WF = (function () {
         '<span class="n off">' + unknown.length + '곳</span></div><ul class="lines">';
       unknown.forEach(function (it) {
         html += '<li class="ev-line"><span class="nm">' + esc(it.e.name) + '</span>' +
-          '<span class="why">' + esc(it.e.place) + ' · ' + esc(it.e.fee) + ' · 공식 누리집 확인</span></li>';
+          '<span class="why">' + esc(it.e.place) + ' · 운영 시간 미공지</span></li>';
       });
       html += '</ul></div>';
     }
