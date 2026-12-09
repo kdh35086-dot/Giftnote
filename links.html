@@ -158,9 +158,11 @@
     word-break:keep-all;
   }
   .arrow{
-    flex:0 0 auto;color:#b6c6ce;font-size:19px;font-weight:700;
+    flex:0 0 auto;display:grid;place-items:center;
+    width:20px;height:20px;color:#b8c8d0;
     transition:transform .16s ease,color .16s ease;
   }
+  .arrow svg{display:block}
 
   /* ---------- share ---------- */
   .share{
@@ -180,11 +182,13 @@
   .meta{
     margin:20px 0 0;text-align:center;
     font-size:11.5px;color:#93a5ad;line-height:1.7;
+    word-break:keep-all;
   }
   .meta b{color:var(--navy-2);font-weight:700}
   footer.site{
     margin-top:16px;padding-top:16px;border-top:1px solid #e6e0d3;
     text-align:center;font-size:11.5px;color:var(--muted);line-height:1.75;
+    word-break:keep-all;
   }
   footer.site a{color:var(--mint-2);font-weight:700;text-decoration:none}
   footer.site .copy{margin:6px 0 0;font-size:11px;color:#a3b1b7}
@@ -214,7 +218,7 @@
         <span class="t">2026 고향사랑기부제 <span class="em">44%</span> &amp; 답례품 계산기</span>
         <span class="d">기부액을 넣으면 세액공제·실질 부담과 지역 답례품까지</span>
       </span>
-      <span class="arrow" aria-hidden="true">›</span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
 
     <a class="link-card" href="./#card" data-link="card" aria-label="연말정산 카드 황금비율 계산기 열기">
@@ -223,7 +227,7 @@
         <span class="t">연말정산 카드 황금비율 계산기</span>
         <span class="d">신용·체크카드 공제 한도 체크, 12월에 더 쓸 금액 비교</span>
       </span>
-      <span class="arrow" aria-hidden="true">›</span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
 
     <a class="link-card" href="./winter-festival.html" data-link="winter" aria-label="2026 서울윈터페스티벌 코스·일정 플래너 열기">
@@ -232,7 +236,7 @@
         <span class="t">2026 서울윈터페스티벌 코스·일정 플래너</span>
         <span class="d">날짜·시간·동행만 고르면 오늘 열리는 행사와 도보 코스</span>
       </span>
-      <span class="arrow" aria-hidden="true">›</span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
 
     <a class="link-card" href="https://blog.naver.com/travelisall" data-link="blog" target="_blank" rel="noopener" aria-label="오늘의 혜택 노트 네이버 블로그 열기 (새 창)">
@@ -241,7 +245,7 @@
         <span class="t">오늘의 혜택 노트 네이버 블로그</span>
         <span class="d">새 혜택·절세 소식과 직접 써본 후기</span>
       </span>
-      <span class="arrow" aria-hidden="true">›</span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
 
   </nav>
