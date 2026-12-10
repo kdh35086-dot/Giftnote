@@ -605,6 +605,7 @@
     </table>
 
     <p class="note" id="r-note" hidden></p>
+    <p class="note" id="r-isainfo" hidden></p>
 
     <h3 class="sub-h">④ 추가로 넣으면 얼마나 더 돌려받을까</h3>
     <p class="sub-d">지금 금액에서 더 넣었을 때 늘어나는 세액공제액입니다. 카드를 누르면 그만큼 반영됩니다.</p>
@@ -760,6 +761,11 @@
   /* ---------- helpers ---------- */
   function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
   function wonSuffix(n) { return won(n) + '원'; }
+  function shortWon(n) {
+    if (!n) { return '0원'; }
+    if (n % 10000 === 0) { return won(n / 10000) + '만 원'; }
+    return wonSuffix(n);
+  }
   function creditOf(amount, rate) { return Math.floor(amount * rate / 10) * 10; }
   function track(name, params) {
     if (typeof gtag === 'function') { gtag('event', name, params || {}); }
@@ -1048,12 +1054,12 @@
       var s = simulate(o.d, r);
       if (!s) { return; }
       var parts = [];
-      if (s.pension > 0) { parts.push('연금저축 ' + won(s.pension)); }
-      if (s.irp > 0) { parts.push('IRP ' + won(s.irp)); }
+      if (s.pension > 0) { parts.push('연금저축 ' + shortWon(s.pension)); }
+      if (s.irp > 0) { parts.push('IRP ' + shortWon(s.irp)); }
       var cls = 'sim-btn';
       if (o.full) { cls += ' best'; }
       else if (s.extra === maxExtra) { cls += ' win'; }
-      var short = s.applied < o.d ? ' (한도 ' + won(o.d - s.applied) + '원 남음)' : '';
+      var short = s.applied < o.d ? ' (한도 ' + shortWon(o.d - s.applied) + ' 남음)' : '';
       html += '<button class="' + cls + '" type="button" data-add="' + s.applied +
               '" data-p="' + s.pension + '" data-i="' + s.irp + '">' +
               '<span class="k">' + o.label + '</span>' +
@@ -1095,10 +1101,10 @@
     var remBits = [];
     if (r.remaining > 0) {
       var pensionFill = Math.min(r.pensionRoom, r.remaining);
-      if (pensionFill > 0) { remBits.push('연금저축 ' + wonSuffix(pensionFill)); }
+      if (pensionFill > 0) { remBits.push('연금저축 ' + shortWon(pensionFill)); }
       var irpFill = Math.min(r.irpRoom, r.remaining - pensionFill);
-      if (irpFill > 0) { remBits.push('IRP ' + wonSuffix(irpFill)); }
-      $('r-remaining-s').textContent = remBits.length ? remBits.join(' · ') + '로 채울 수 있어요' : 'ISA 전환 한도로 채워졌어요';
+      if (irpFill > 0) { remBits.push('IRP ' + shortWon(irpFill)); }
+      $('r-remaining-s').textContent = remBits.length ? remBits.join(' + ') + '을 더 넣을 수 있어요' : 'ISA 추가 한도가 남아 있어요';
     } else {
       $('r-remaining-s').textContent = '공제 한도를 모두 채웠어요';
     }
@@ -1116,21 +1122,25 @@
             '</td><td class="muted">' + wonSuffix(r.irpIn - r.irpOk) + '</td></tr>';
     if (r.isaIn > 0) {
       rows += '<tr><td>ISA 전환</td><td>' + wonSuffix(r.isaIn) + '</td><td>' + wonSuffix(r.isaOk) +
-              '</td><td class="muted">' + wonSuffix(r.isaIn - r.isaOk) + '</td></tr>';
+              '</td><td class="muted">—</td></tr>';
       rows += '<tr><td class="muted">└ ISA 추가 한도</td><td class="muted">—</td><td class="muted">+' +
-              wonSuffix(r.isaExtra) + ' 한도</td><td class="muted">—</td></tr>';
+              wonSuffix(r.isaExtra) + '</td><td class="muted">—</td></tr>';
     }
     $('r-rows').innerHTML = rows;
     $('r-sum').textContent = wonSuffix(r.recognized);
 
     /* 경고/안내 */
     var notes = [];
+    var ownOverP = r.pensionIn - r.pensionOk;
+    var ownOverI = r.irpIn - r.irpOk;
+    var pen600Over = Math.min(ownOverP, r.pensionOver);
+    var capOver = Math.max(0, ownOverP - pen600Over) + ownOverI;
+
     if (r.pensionOver > 0) {
-      notes.push('<strong>연금저축 계좌 600만 원 초과 ' + wonSuffix(r.pensionOver) + '</strong> — 연금저축(전환분 포함)은 600만 원까지만 인정됩니다. IRP로 넣었다면 합산 한도(900만 원) 안에서 인정될 수 있어요.');
+      notes.push('<strong>연금저축 600만 원 초과 ' + wonSuffix(r.pensionOver) + '</strong> — 연금저축(전환분 포함)은 600만 원까지만 인정됩니다. IRP로 넣었다면 합산 한도 안에서 인정될 수 있어요.');
     }
-    var restOver = Math.max(0, r.over - r.pensionOver);
-    if (restOver > 0) {
-      notes.push('<strong>미인정 ' + wonSuffix(restOver) + '</strong> — 합산 한도 ' + wonSuffix(r.totalCap) + '를 넘었습니다. 이 금액은 내년으로 이월되지 않습니다.');
+    if (capOver > 0) {
+      notes.push('<strong>' + wonSuffix(capOver) + ' 미인정</strong> — 합산 한도 ' + shortWon(r.totalCap) + '를 넘었습니다. 넘는 금액은 내년으로 이월되지 않습니다.');
     }
     if (r.recognized === 0) {
       notes.push('납입액을 입력하면 예상 세액공제액이 바로 계산됩니다.');
@@ -1145,6 +1155,17 @@
       noteEl.innerHTML = '';
     }
 
+    var isaInfo = $('r-isainfo');
+    if (r.isaIn > 0) {
+      isaInfo.hidden = false;
+      isaInfo.innerHTML = 'ISA 전환금액 ' + wonSuffix(r.isaIn) + '은 ' +
+        (r.isaDest === 'pension' ? '연금저축' : 'IRP') + ' 납입액으로 보고, 그중 ' +
+        wonSuffix(r.isaExtra) + '을 추가 공제 한도로 더했습니다(전환액의 10%, 최대 300만 원).';
+    } else {
+      isaInfo.hidden = true;
+      isaInfo.innerHTML = '';
+    }
+
     /* 시뮬레이션 */
     renderSim(r);
 
@@ -1155,7 +1176,7 @@
     } else if (r.usableRoom > 0) {
       var full = simulate(r.usableRoom, r);
       var fullExtra = full ? full.extra : 0;
-      verdict = '한도까지 <b>' + wonSuffix(r.usableRoom) + '</b>을 더 넣으면 세액공제가 <b>' + wonSuffix(fullExtra) +
+      verdict = '한도까지 <b>' + shortWon(r.usableRoom) + '</b>을 더 넣으면 세액공제가 <b>' + wonSuffix(fullExtra) +
                 '</b> 늘어나 총 <b>' + wonSuffix(r.credit + fullExtra) + '</b>이 됩니다.' +
                 (r.pensionRoom === 0 ? ' 연금저축 한도가 차서 IRP로만 채울 수 있어요.' : '');
     } else {
