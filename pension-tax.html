@@ -1085,7 +1085,7 @@
   /* ---------- 렌더 ---------- */
   var lastTrack = 0;
   function render() {
-    var r = calc(state.pension, state.irp, state.isa, state.rate);
+    var r = calc(state.pension, state.irp, state.isa, state.rate, state.isaDest);
     var ratePct = (r.rate * 100).toFixed(1) + '%';
 
     $('r-credit').textContent = wonSuffix(r.credit);
